@@ -1,0 +1,3 @@
+[submodule "react_on_rails"]
+	path = react_on_rails
+	url = git@github.com:shakacode/react_on_rails.git

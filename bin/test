@@ -1,0 +1,30 @@
+#!/usr/bin/env ruby
+#
+# Usage: bin/test [before | after | none]
+#
+# Runs test.rb to check ScoutApm instrumentation on ReactOnRails modules.
+#
+#   before - loads scout_apm BEFORE react_on_rails in the Gemfile
+#   after  - loads scout_apm AFTER react_on_rails in the Gemfile
+#   none   - does not load scout_apm at all
+
+env = {}
+
+case ARGV.first
+when "before"
+  puts "scout_apm loads before react_on_rails"
+  env["LOAD_SCOUT_BEFORE"] = "true"
+when "after"
+  puts "scout_apm loads after react_on_rails"
+  env["LOAD_SCOUT_AFTER"] = "true"
+when "none"
+  puts "scout_apm not loaded"
+else
+  fail <<~ERROR
+    invalid argument: #{ARGV.first.inspect}
+    must provide one of the following: `bin/test [before | after | none]`
+  ERROR
+end
+
+puts
+Kernel.exec(env, "bundle", "exec", "ruby", "./test.rb")
